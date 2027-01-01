@@ -50,6 +50,10 @@
   --play-line:rgba(45,212,191,.55);
   --play-hover:rgba(45,212,191,.9);
   --tint:rgba(255,255,255,.014);
+  --portrait-a:#1E3A50;
+  --portrait-b:#0E1A28;
+  --portrait-line:rgba(45,212,191,.28);
+  --portrait-shadow:0 26px 50px -32px rgba(0,0,0,.95);
   --shadow-card:0 50px 90px -40px rgba(0,0,0,.95),0 18px 40px -24px rgba(0,0,0,.8);
   --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -98,6 +102,10 @@ html[data-theme="light"]{
   --play-line:rgba(14,140,129,.7);
   --play-hover:#2DD4BF;
   --tint:#FFFFFF;
+  --portrait-a:#D6EBE7;
+  --portrait-b:#F1F8F7;
+  --portrait-line:rgba(14,140,129,.34);
+  --portrait-shadow:0 18px 34px -26px rgba(11,18,32,.4);
   --shadow-card:0 30px 60px -34px rgba(11,18,32,.28),0 8px 24px -16px rgba(11,18,32,.18);
 }
 
@@ -194,8 +202,8 @@ html[data-theme="light"] .theme-toggle .ico-moon{display:block}
   max-width:var(--max);margin:0 auto;
   padding:clamp(36px,7vw,86px) var(--pad) clamp(56px,9vw,110px);
   display:grid;
-  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
-  gap:clamp(28px,4vw,56px);
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(28px,4vw,52px);
   align-items:center;
   min-height:min(82vh,720px);
 }
@@ -206,6 +214,23 @@ html[data-theme="light"] .theme-toggle .ico-moon{display:block}
   letter-spacing:-.035em;
   line-height:.97;
   text-wrap:balance;
+}
+/* the portrait sits above the headline: cut out of its white studio background,
+   set on a tinted tile so it reads the same on dark and on light */
+.portrait{
+  position:relative;
+  width:clamp(84px,11.5vw,152px);
+  aspect-ratio:4/5;
+  margin:0 0 clamp(18px,2.4vw,26px);
+  border:1px solid var(--portrait-line);
+  border-radius:12px;
+  overflow:hidden;
+  background:radial-gradient(125% 85% at 50% 10%,var(--portrait-a) 0%,var(--portrait-b) 100%);
+  box-shadow:var(--portrait-shadow);
+}
+.portrait img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 18%;
 }
 .lead{
   margin-top:22px;
