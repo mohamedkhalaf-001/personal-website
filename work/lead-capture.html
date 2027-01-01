@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Capture &amp; Follow-Up Agent — Mohamed Khalaf</title>
+<meta name="description" content="Case study: an n8n agent that captures website leads, blocks duplicates, qualifies the enquiry with an LLM and leaves a Gmail draft for a person to send.">
+<meta name="theme-color" content="#090D16">
+<script>
+/* Set the theme before the first paint, so there is no flash of the wrong one. */
+(function(){
+  try{
+    var saved=localStorage.getItem('theme');
+    var t=(saved==='light'||saved==='dark')?saved:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090D16'/%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='%232DD4BF'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../index.html" aria-label="Mohamed Khalaf, home">
+    <span class="mark-dot"></span>
+    <span class="mark-text">MK</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#video">Video</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="case">
+
+  <div class="case-top">
+    <a class="back mono small" href="../index.html#work">← All work</a>
+    <p class="kicker">Case study · n8n · 2026</p>
+    <h1>Lead Capture &amp; Follow-Up Agent</h1>
+    <p class="case-sub">Webhook in. Gmail draft out. A person still presses send.</p>
+  </div>
+
+  <dl class="case-facts">
+    <div><dt>Built by</dt><dd>Mohamed Khalaf</dd></div>
+    <div><dt>Stack</dt><dd>n8n, Google Sheets, Gmail, LLM</dd></div>
+    <div><dt>Shape</dt><dd>7 nodes, one path</dd></div>
+    <div><dt>Status</dt><dd>Published Dec 2026</dd></div>
+  </dl>
+
+  <section class="case-sec">
+    <h2>The problem</h2>
+    <p>
+      A service business puts a contact form on its site. Enquiries land in a shared
+      inbox and sit there. The warm ones go cold in the hours nobody is watching,
+      and the same prospect who submits the form twice gets two rows in the sheet
+      and, in a careless setup, two replies.
+    </p>
+    <p>
+      The obvious fix, a bot that replies on its own, trades one problem for a worse
+      one: a wrong or tone-deaf reply sent in the company's name.
+    </p>
+  </section>
+
+  <section class="case-sec">
+    <h2>How it runs</h2>
+    <p>One submission travels this path, and nothing else happens:</p>
+    <ol class="steps">
+      <li><span class="step-n">01</span><div><h3>Webhook</h3><p>A POST from the site form starts the run.</p></div></li>
+      <li><span class="step-n">02</span><div><h3>Look up the email</h3><p>Google Sheets is queried for that address before anything else happens.</p></div></li>
+      <li><span class="step-n">03</span><div><h3>Is it new?</h3><p>A duplicate stops here. No second row, no second draft, no second token spent.</p></div></li>
+      <li><span class="step-n">04</span><div><h3>Qualify and draft</h3><p>The LLM reads the enquiry and returns urgency, a summary, and a personal reply.</p></div></li>
+      <li><span class="step-n">05</span><div><h3>Parse</h3><p>A code node strips stray markdown fences so the fields map cleanly.</p></div></li>
+      <li><span class="step-n">06</span><div><h3>Log to the CRM</h3><p>The row is appended to the Leads sheet with the qualification attached.</p></div></li>
+      <li><span class="step-n">07</span><div><h3>Draft, not send</h3><p>The reply is written into Gmail Drafts. Sending stays a human decision.</p></div></li>
+    </ol>
+
+    <figure class="case-fig">
+      <img src="../assets/img/canvas-900.webp"
+           srcset="../assets/img/canvas-900.webp 900w, ../assets/img/canvas-1572.webp 1572w"
+           sizes="(max-width: 900px) 100vw, 900px"
+           width="1572" height="581" loading="lazy" decoding="async"
+           alt="The n8n canvas: seven nodes from the lead form webhook through the duplicate check, the LLM step and the Gmail draft.">
+      <figcaption class="mono small muted">The workflow canvas, as it runs. The importable workflow.json is in the repo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-sec">
+    <h2>The parts that keep it honest</h2>
+    <ul class="notes">
+      <li>
+        <h3>Duplicate check before the LLM</h3>
+        <p>The sheet is read first, so a repeat submission costs nothing and creates nothing.</p>
+      </li>
+      <li>
+        <h3>Human in the loop</h3>
+        <p>Response time drops to seconds; the send stays manual. The agent removes the writing, not the judgement.</p>
+      </li>
+      <li>
+        <h3>Parsing that survives a model</h3>
+        <p>Models wrap JSON in prose and fences. The code node cleans the output before any field is mapped.</p>
+      </li>
+      <li>
+        <h3>Empty rows do not stop the run</h3>
+        <p>The lookup node is set to always output data, so a first-time lead does not halt the workflow.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="case-sec">
+    <h2>What it does not do yet</h2>
+    <p>
+      No error workflow, so a failed run is found by looking, not by an alert. No audit
+      log beyond the Leads sheet. No notification to Slack or Telegram when a hot lead
+      arrives. All three are on the list for the next version, in the repo README.
+    </p>
+  </section>
+
+  <section class="case-sec">
+    <h2>Watch the build</h2>
+    <div class="video-wrap">
+      <button class="video" type="button" data-video="-JGG_Asdyi0" aria-label="Play: Stop Losing Leads — I Built an AI Agent That Drafts the Reply">
+        <img src="../assets/img/video-still-640.webp"
+             srcset="../assets/img/video-still-640.webp 640w, ../assets/img/video-still-1280.webp 1280w"
+             sizes="(max-width: 900px) 100vw, 900px"
+             width="1280" height="720" loading="lazy" decoding="async"
+             alt="Video thumbnail: LEADS GOING COLD? This fixes it.">
+        <span class="play"><span></span></span>
+      </button>
+    </div>
+    <div class="links">
+      <a class="btn btn-primary" href="https://github.com/mohamedkhalaf-001/AI-Lead-Capture-and-Follow-Up-Agent" rel="noopener">Repo and workflow.json</a>
+      <a class="btn" href="../index.html#contact">Start a build like this</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="mono small">© <span id="yr">2027</span> Mohamed Khalaf</span>
+  <span class="mono small muted">Built as plain HTML, CSS and a little JS.</span>
+</footer>
+
+<script src="../app.js" defer></script>
+</body>
+</html>
